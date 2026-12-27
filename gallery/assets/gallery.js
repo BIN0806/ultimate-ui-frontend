@@ -90,6 +90,7 @@
       panel.hidden = isHidden;
       if (!isHidden) hydrateCanvases(panel);
     });
+    targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
     if (moveFocus) targetTab.focus();
   }
 
@@ -111,8 +112,9 @@
   // Build consistent 8-part mini UI HTML
   function buildSpecimenHTML(a, textureObj = null) {
     const texMarkup = textureObj ? buildTextureLayerHTML(textureObj, true) : "";
+    const stageClass = textureObj ? `mini-stage style-${a.id} has-texture` : `mini-stage style-${a.id}`;
     return `
-      <div class="mini-stage style-${a.id}">
+      <div class="${stageClass}">
         ${texMarkup}
         <nav class="mini-nav" aria-label="Sample navigation for ${a.name}">
           <span>${a.nav}</span>
@@ -164,7 +166,8 @@
 
   function paintCanvas(canvas) {
     const kind = canvas.dataset.canvasKind;
-    const rect = canvas.getBoundingClientRect();
+    const host = canvas.parentElement || canvas;
+    const rect = host.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(160, Math.round((rect.width || 320) * dpr));
     const h = Math.max(120, Math.round((rect.height || 196) * dpr));
@@ -188,7 +191,7 @@
       ctx.fillStyle = "#1c1c20";
       for (let y = 0; y < h; y += cell) {
         for (let x = 0; x < w; x += cell) {
-          const lum = 0.25 + 0.55 * (x / w) + 0.2 * Math.sin((y / h) * Math.PI);
+          const lum = 0.14 + 0.56 * (x / w) + 0.16 * Math.sin((y / h) * Math.PI);
           const threshold = (bayer[(y / cell) & 3][(x / cell) & 3] + 0.5) / 16;
           if (lum < threshold) ctx.fillRect(x, y, cell, cell);
         }
@@ -450,4 +453,14 @@
   selAesthetic.value = "swiss-design";
   selTexture.value = "12-paper";
   updateComposer();
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      panels.forEach((p) => {
+        if (!p.hidden) hydrateCanvases(p);
+      });
+    }, 120);
+  });
 })();

@@ -1,27 +1,30 @@
-# Skipper UI Verification Record (`skipper-ui.com` vs `skiper-ui.com`)
+# Skiper UI Verification & Domain Resolution (`skipper-ui.com` -> `skiper-ui.com`)
 
-> [!WARNING]
-> **Requested Domain Inaccessible:** Direct verification of `https://skipper-ui.com` (spelled with a double `p`) failed DNS resolution (`nodename nor servname provided, or not known`) on `2026-12-26`. Do not cite `skipper-ui.com` as an active registry or fabricate install commands for that domain.
+## Domain Investigation Summary (`2026-12-26` / `2026-12-27`)
 
-## 1. Requested Target: `https://skipper-ui.com`
-- **Status:** **Inaccessible / Unverified** (DNS lookup failed `2026-12-26`).
-- **Action for AI Agents:** Never assume `skipper-ui.com` resolves, never invent package names or component lists under that URL, and notify users of the DNS failure if explicitly asked to pull from `skipper-ui.com`.
+Direct VeriSign WHOIS, DNS (`dig`), and Wayback Machine checks resolved why `https://skipper-ui.com` failed to load:
 
----
+- **`https://skipper-ui.com` (double `p`):** Not taken down or replaced—VeriSign WHOIS reports `No match for domain "SKIPPER-UI.COM"`, DNS returns zero records, and the Internet Archive Wayback Machine has zero snapshots (`{}`). It is simply an **unregistered spelling typo**.
+- **`https://skiper-ui.com` (single `p`):** The **canonical live website**, registered since `2025-01-01` (valid through `2029-01-01`), actively archived (`2026-12-21`), and serving **HTTP 200** at `216.198.79.1`.
 
-## 2. Verified Live Match: Skiper UI (`https://skiper-ui.com`)
+## Verified Library Profile: Skiper UI (`https://skiper-ui.com`)
 
-Direct web and HTTP inspection confirms that the live registry matching *"un-common components, creative interactions, and niche animation patterns"* is **`https://skiper-ui.com`** (spelled with a **single `p`**, created by `gxuri`), returning **HTTP 200** on `2026-12-26`.
+- **Creator:** Gxuri (`hello@skiper-ui.com`)
+- **Purpose:** Collection of **106+ uncommon single-file components**, scroll-triggered animations, dynamic islands, image reveals, hover cards, cursor trails, and niche interactive patterns built for `shadcn/ui`.
+- **Supported Stack & Prerequisites:** Next.js, React, Tailwind CSS, `framer-motion` (Motion), `gsap`, `lucide-react`, `react-use-measure`, `clsx`, `tailwind-merge`.
+- **Installation & Usage:** Uses the standard `shadcn` registry CLI to drop standalone `.tsx` files into your codebase (`src/components/ui/skiper-ui/`):
+  ```bash
+  npx shadcn add @skiper-ui/skiper40
+  ```
+- **Observed Component Examples:**
+  - *Free tier:* Dynamic island (`@skiper-ui` free items)
+  - *Premium tier:* Image reveal, Hover members, Things drag and scroll, Devouring details sign-in, Vercel tooltip, Aave token swap, Image cursor trail
+- **Licensing & Terms:** Mixed **Free + Paid Commercial** model (Pro `$129` one-time, Exclusive `$549` one-time). Per [`https://skiper-ui.com/docs/terms-of-service`](https://skiper-ui.com/docs/terms-of-service), website materials may not be republished, sold, sub-licensed, or redistributed wholesale.
 
-### Verified Profile (`skiper-ui.com`)
-- **Purpose:** Specialized collection of **106+ uncommon single-file components**, micro-interactions, scroll effects, and experimental showcase patterns built for `shadcn/ui`.
-- **Observed Component Examples:** Dynamic island *(Free)*, Image reveal, Hover members, Things drag and scroll, Devouring details sign-in, Vercel tooltip, Aave token swap, Image cursor trail *(Premium tier)*.
-- **Tech Stack:** Next.js, Tailwind CSS, `Motion` (`motion.dev`), `GSAP`, `Lucide` icons, and `shadcn` CLI (`npx shadcn add @skiper-ui/<component>`).
-- **Pricing & Licensing Model:** **Freemium / Mixed Commercial**—includes free components alongside paid **Pro** (`$129` one-time) and **Exclusive** (`$549` one-time) commercial tiers. Not purely MIT open source across the entire catalog.
+## Appropriate Use Cases & When NOT to Use
 
-### Appropriate Use Cases & Caution
-- **Use when:** A React/Next.js project explicitly needs an uncommon micro-interaction or experimental showcase pattern from `skiper-ui.com`'s **free** tier (or the team holds a commercial Pro license) and you verify the exact component's license and dependencies (`Motion` vs `GSAP`).
+- **Use when:** You explicitly want an uncommon animation or showcase interaction from Skiper UI's free tier (or hold a Pro/Exclusive license) and your project already uses Next.js + Tailwind + Motion/GSAP.
 - **Do NOT use when:**
-  - Strict MIT/Apache-only open-source licensing is required without reviewing individual component license tiers.
-  - Adding heavy `GSAP` + `Motion` overlap to simple product UI where native CSS transitions or existing `Motion` primitives suffice.
-  - A standard accessible dialog, table, or form control is needed (use `Radix` / `Base UI` / `Watermelon UI`).
+  - You require strict MIT/Apache-2.0 open-source licensing across all UI code without commercial tier restrictions.
+  - Standard accessible form controls, tables, or CRUD dialogs are needed (use `Radix` / `Base UI` / MIT `Watermelon UI`).
+  - Mixing `GSAP` + `Motion` introduces redundant animation overhead for simple CSS transitions.

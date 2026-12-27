@@ -176,28 +176,28 @@
     },
     {
       "id": "skipper-ui",
-      "name": "Skipper UI (Requested URL)",
+      "name": "Skipper UI (Unregistered Typo of Skiper UI)",
       "category": "components",
       "type": "component-library",
       "source": "https://skipper-ui.com",
-      "entrypoint": "https://skipper-ui.com",
+      "entrypoint": "https://skiper-ui.com",
       "use_when": [],
       "skip_when": [
-        "always-skip-unverified-domain"
+        "always-use-canonical-skiper-ui-com"
       ],
       "integration": "direct-reference",
-      "verified_commit": "dns-resolution-failed-2026-12-26",
+      "verified_commit": "whois-no-match-unregistered-2026-12-27",
       "verification_status": "inaccessible",
-      "license": "Unknown (domain did not resolve)",
+      "license": "Unregistered domain (use skiper-ui.com)",
       "local_reference": "components/libraries/skipper-ui.md"
     },
     {
       "id": "skiper-ui",
-      "name": "Skiper UI (Verified Live Domain)",
+      "name": "Skiper UI (Canonical Live Domain)",
       "category": "components",
       "type": "component-library",
       "source": "https://skiper-ui.com",
-      "entrypoint": "https://skiper-ui.com",
+      "entrypoint": "https://skiper-ui.com/docs/quick-start",
       "use_when": [
         "uncommon-shadcn-components",
         "niche-animation-patterns",
@@ -208,7 +208,7 @@
         "strictly-mit-only-without-pro-tiers"
       ],
       "integration": "direct-reference",
-      "verified_commit": "http-200-2026-12-26",
+      "verified_commit": "http-200-whois-2025-01-01-2026-12-27",
       "verification_status": "verified",
       "license": "Mixed (Free components + Paid Pro/Exclusive commercial tiers)",
       "local_reference": "components/libraries/skipper-ui.md"

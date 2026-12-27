@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Billy Nguyen / ultimate-ui-frontend contributors
+Copyright (c) 2026 Billy Nguyen
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope Notice:
-This MIT License applies strictly to original documentation, routing schemas,
-agent instructions, templates, gallery examples, and validation scripts created
-in this repository. Third-party upstream repositories, submodules, external
-skills, component libraries, and referenced documentation retain their own
-respective copyrights and licenses. See `references/LICENSES.md` and
-`references/SOURCE_REGISTRY.md` for full upstream licensing and attribution
-requirements.

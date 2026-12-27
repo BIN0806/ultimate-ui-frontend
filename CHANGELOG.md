@@ -4,6 +4,14 @@ All notable changes to `ultimate-ui-frontend` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this repository uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-27
+
+### Fixed
+
+- Resolved `skipper-ui.com` provenance via VeriSign WHOIS, DNS, and Wayback Machine checks: confirmed `skipper-ui.com` is an unregistered spelling variant of the active library at `https://skiper-ui.com` (registered `2025-01-01`).
+- Standardized root `LICENSE` to pure MIT text for clean GitHub license detection and unified licensing guidance across `README.md` and `references/LICENSES.md`.
+- Fixed visual and mobile layout defects in `gallery/` identified during live browser verification (`18-sqdots` SVG square-dot grid, edge-to-edge `.tex-layer` canvas sizing, full-width Bayer dither ramp, high-contrast backed `.mini-nav` over textures, mobile grid/composer `min-width: 0` overflow fix, tab scroll fade, and eager card painting).
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

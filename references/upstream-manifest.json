@@ -72,14 +72,14 @@
       "url": "https://skipper-ui.com",
       "http_status": null,
       "status": "inaccessible",
-      "note": "DNS resolution failed on 2026-12-26 (nodename nor servname provided, or not known)."
+      "note": "Verified unregistered domain via VeriSign WHOIS (No match) and Wayback Machine (0 snapshots) on 2026-12-27; spelling typo for skiper-ui.com."
     },
     {
       "id": "skiper-ui",
       "url": "https://skiper-ui.com",
       "http_status": 200,
       "status": "verified",
-      "note": "Live single-p domain matching uncommon shadcn components."
+      "note": "Canonical live single-p domain registered 2025-01-01 (WHOIS & Wayback verified 2026-12-27)."
     },
     {
       "id": "refero-styles",

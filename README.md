@@ -144,7 +144,7 @@ All upstream integrations are tracked in [`references/SOURCE_REGISTRY.md`](refer
 - **Interaction & Motion:** [`charles-ux-animation`](https://github.com/LemonFace0309/charles-skills/tree/main/skills/design/charles-ux-animation) (`MIT`) — 6-question animation methodology, recipes, and timing curves.
 - **Anti-AI-Slop & Visual Refinement:** [`heydamir/unslop`](https://github.com/heydamir/unslop) (`CC BY 4.0`) and [Murphmaxxing 20 UI Tricks](https://www.murphmaxxing.com/vault/20-ui-tricks-fix-ai-slop-website) (built on `unslop`).
 - **Distinctive Visual Direction:** [Anthropic `frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design) (`Apache-2.0`).
-- **Component Libraries:** [Watermelon UI](https://ui.watermelon.sh) (`MIT`, 849 entries + MCP), [Cult UI](https://cult-ui.com) (`MIT`, 154+ components), and [`components/libraries/skipper-ui.md`](components/libraries/skipper-ui.md) (noting `skipper-ui.com` is DNS-inaccessible while verifying the live `skiper-ui.com` registry).
+- **Component Libraries:** [Watermelon UI](https://ui.watermelon.sh) (`MIT`, 849 entries + MCP), [Cult UI](https://cult-ui.com) (`MIT`, 154+ components), and [Skiper UI](https://skiper-ui.com) (verified canonical URL for `skipper-ui.com`, documented in [`components/libraries/skipper-ui.md`](components/libraries/skipper-ui.md)).
 - **Design System References:** [Refero Styles](https://styles.refero.design) (2,000+ `DESIGN.md` systems) alongside `awesome-design-md` / `getdesign.md` (upstream).
 - **Optional External AI Builders:** [Manus](https://manus.im) — documented in [`inspiration-and-tools/ai-builders.md`](inspiration-and-tools/ai-builders.md) as an optional autonomous prototyping tool, never a required dependency.
 
@@ -173,4 +173,4 @@ Read [`AGENTS.md`](AGENTS.md) before acting on a frontend request. Never bulk-lo
 ## 10. Contributing & Licensing
 
 - **Contributing:** See [`CONTRIBUTING.md`](CONTRIBUTING.md) for adding resources, skills, aesthetics, component libraries, updating `upstream/ui-frontend/`, and running validation checks.
-- **License:** Original documentation, schemas, templates, gallery code, and scripts are released under the [MIT License](LICENSE). All upstream submodules, skills, and libraries retain their original licenses and attribution terms in [`references/LICENSES.md`](references/LICENSES.md).
+- **License:** **`ultimate-ui-frontend` is licensed under the [MIT License](LICENSE).** External links and separate submodules retain their respective upstream attributions when installed into target projects (see [`references/LICENSES.md`](references/LICENSES.md)).
