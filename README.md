@@ -132,7 +132,7 @@ Local routing skills adhere to the [Agent Skills specification](https://agentski
 | `copywriting` | [`copywriting/SKILL.md`](copywriting/SKILL.md) | Interface microcopy, error messages & prose unslopping | `unslop-writing` + `clean.py` (submodule), `clarify` |
 | `anti-ai-slop` | [`anti-ai-slop/SKILL.md`](anti-ai-slop/SKILL.md) | Eliminating AI visual/type/layout/motion/copy clichés | `heydamir/unslop`, Murphmaxxing 20 UI Tricks, `impeccable` |
 
-See [`index/skill-index.json`](index/skill-index.json) and [`references/external-skills.md`](references/external-skills.md) for cross-agent installation paths (Claude Code, Codex, Cursor, Gemini CLI / Antigravity).
+See [`index/skill-index.json`](index/skill-index.json) and [`references/external-skills.md`](references/external-skills.md) for cross-agent paths (`Claude: ~/.claude/skills/` or `.claude/skills/` | `Codex: ~/.agents/skills/` or `.agents/skills/` | `Antigravity: ~/.gemini/config/skills/` or `.agent/skills/`) and plugin/MCP installs.
 
 ---
 
@@ -167,6 +167,11 @@ Skip discovery for bug fixes, minor component edits, backend tasks, or projects 
 Read [`AGENTS.md`](AGENTS.md) before acting on a frontend request. Never bulk-load the repository. Follow progressive retrieval:
 
 `README.md` -> `index/task-router.md` -> `<topic>/README.md` -> targeted guide / `SKILL.md` -> upstream reference -> target project `DESIGN.md` -> implement & verify.
+
+**Agent-agnostic runtime rule:**
+- **Claude Code:** Use `~/.claude/skills/` (or `.claude/skills/`), `CLAUDE.md`, `/skill-name`, `claude mcp add`, and `claude plugin install`.
+- **OpenAI Codex:** Use `~/.agents/skills/` (or `.agents/skills/`), `AGENTS.md`, `$skill-name`, `codex mcp add`, and `$skill-installer` / `codex plugin`.
+- **Cursor / Antigravity:** Follow the mapping table in [`AGENTS.md`](AGENTS.md) and [`references/external-skills.md`](references/external-skills.md).
 
 ---
 

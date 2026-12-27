@@ -28,11 +28,8 @@ From `/api/catalog/summary` (`849` total entries):
   npx shadcn@latest add https://registry.watermelon.sh/r/<component-name>.json
   ```
 - **Hosted unauthenticated Streamable HTTP MCP (zero API key required):**
-  ```bash
-  claude mcp add --transport http watermelon https://mcp.watermelon.sh/mcp
-  # or Codex:
-  codex mcp add watermelon --url https://mcp.watermelon.sh/mcp
-  ```
+  - **Claude Code:** `claude mcp add --transport http watermelon https://mcp.watermelon.sh/mcp`
+  - **OpenAI Codex:** `codex mcp add watermelon --url https://mcp.watermelon.sh/mcp`
   Exposed MCP tools (`llms.txt`): `search`, `get_inspiration`, `get_component`, `compose_page`, `list_categories`.
 
 ## Licensing

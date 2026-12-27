@@ -1,4 +1,4 @@
-# External & Local Skills Installation Guide
+# External & Local Skills Installation Guide (Claude / Codex / Cursor / Antigravity)
 
 Simply storing a `SKILL.md` file inside a repository directory **does not automatically register it** in every AI coding agent. Each client scans specific global or project-scoped skill directories (or plugin marketplaces).
 
@@ -6,64 +6,89 @@ All local routing skills in `ultimate-ui-frontend` follow the open [Agent Skills
 
 ---
 
-## 1. Local Skills Included in `ultimate-ui-frontend`
+## 1. Quick Path Translation (`Claude` vs. `Codex` vs. Others)
 
-- `aesthetics/` -> `aesthetics`
-- `backgrounds-and-textures/` -> `backgrounds-and-textures`
-- `ux-psychology/` -> `ux-psychology`
-- `motion-and-animation/` -> `motion-and-animation`
-- `design-systems/` -> `design-systems`
-- `copywriting/` -> `copywriting`
-- `anti-ai-slop/` -> `anti-ai-slop`
-
-Plus the four verbatim skills bundled in the initialized submodule:
-`upstream/ui-frontend/11-ai-agent-skills-workflows/skills/{design-styles,ux-principles,text-animations,unslop-writing}`
+- **Skill Directory (Global):**
+  - **Claude Code:** `~/.claude/skills/<skill-name>/SKILL.md`
+  - **OpenAI Codex:** `~/.agents/skills/<skill-name>/SKILL.md`
+  - **Cursor:** `~/.agents/skills/<skill-name>/SKILL.md` (via `skills` CLI `-a cursor`)
+  - **Google Antigravity / Gemini CLI:** `~/.gemini/config/skills/<skill-name>/SKILL.md`
+- **Skill Directory (Project-Local):**
+  - **Claude Code:** `.claude/skills/<skill-name>/SKILL.md`
+  - **OpenAI Codex:** `.agents/skills/<skill-name>/SKILL.md`
+  - **Cursor:** `.agents/skills/<skill-name>/SKILL.md`
+  - **Google Antigravity / Gemini CLI:** `.agent/skills/<skill-name>/SKILL.md` or `.agents/skills/<skill-name>/SKILL.md`
+- **Project Instructions Entry:**
+  - **Claude Code:** `CLAUDE.md`
+  - **OpenAI Codex:** `AGENTS.md`
+  - **Cursor:** `.cursor/rules/` or `AGENTS.md`
+  - **Google Antigravity / Gemini CLI:** `AGENTS.md`
+- **Skill Invocation:**
+  - **Claude Code:** `/<skill-name>` (or natural language)
+  - **OpenAI Codex:** `$<skill-name>` (or natural language)
 
 ---
 
-## 2. Registering Skills in Compatible Agents
+## 2. Connecting `ultimate-ui-frontend` Across Projects
+
+Because local routing skills inside `ultimate-ui-frontend` link across sibling directories (`../workflows/design-discovery.md`, `../upstream/ui-frontend/...`), **do not scatter isolated copies of single `SKILL.md` folders out of the repo without preserving the checkout path**. Choose one of two clean methods:
+
+### Method A: Point Your Target Project Directly at Your Local Clone (Zero Duplication)
+Clone `ultimate-ui-frontend` once with submodules (`git clone --recurse-submodules https://github.com/BIN0806/ultimate-ui-frontend.git ~/tools/ultimate-ui-frontend`), then reference that path inside your target app:
+- **Claude Code (`CLAUDE.md`):** Point to `~/tools/ultimate-ui-frontend/AGENTS.md` and `index/task-router.md`.
+- **OpenAI Codex (`AGENTS.md`):** Point to `~/tools/ultimate-ui-frontend/AGENTS.md` and `index/task-router.md`.
+
+### Method B: Register a Single Thin Pointer Skill Globally
+Create one lightweight skill pointing to your local clone so any project can invoke it immediately:
+- **Claude Code:** `~/.claude/skills/ui-frontend-architect/SKILL.md` (invoke with `/ui-frontend-architect`)
+- **OpenAI Codex:** `~/.agents/skills/ui-frontend-architect/SKILL.md` (invoke with `$ui-frontend-architect`)
+- **Antigravity:** `~/.gemini/config/skills/ui-frontend-architect/SKILL.md`
+
+### Registering the 4 Self-Contained Submodule Skills (`upstream/ui-frontend`)
+The four standalone skills under `upstream/ui-frontend/11-ai-agent-skills-workflows/skills/` (`design-styles`, `ux-principles`, `text-animations`, `unslop-writing`) can be symlinked or copied directly:
+- **Claude Code:** `mkdir -p ~/.claude/skills && cp -R upstream/ui-frontend/11-ai-agent-skills-workflows/skills/* ~/.claude/skills/`
+- **OpenAI Codex:** `mkdir -p ~/.agents/skills && cp -R upstream/ui-frontend/11-ai-agent-skills-workflows/skills/* ~/.agents/skills/`
+- **Google Antigravity:** `mkdir -p ~/.gemini/config/skills && cp -R upstream/ui-frontend/11-ai-agent-skills-workflows/skills/* ~/.gemini/config/skills/`
+
+---
+
+## 3. Installing External Frontend Plugins, Skills & MCP Servers
 
 > [!TIP]
-> Prefer **symlinks** or selective copying into your target client's discovery directory so updates pull cleanly when you update this repo. Avoid installing both a plugin version and a manual file copy of the exact same skill simultaneously, or agents may load duplicates.
+> Avoid installing both a plugin version and a manual copy of the same skill simultaneously, or agents may load it twice.
 
-### Claude Code
-- **Global skills:** `~/.claude/skills/<skill-name>/SKILL.md`
-- **Project-local skills:** `.claude/skills/<skill-name>/SKILL.md`
-- **External upstream plugin installs (verified commands):**
+### `heydamir/unslop` (Anti-AI-Slop Redline Audit & 9-Pass Cleanup)
+- **Claude Code:** `claude plugin install unslop --marketplace heydamir/unslop` (or copy `skills/unslop` to `~/.claude/skills/`); invoke with `/unslop`.
+- **OpenAI Codex:** `$skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop` (or copy `skills/unslop` to `~/.agents/skills/`); invoke with `$unslop`.
+- **Antigravity:** Copy `skills/unslop` to `~/.gemini/config/skills/` (or `.agents/skills/`).
+
+### `LemonFace0309/charles-skills` (`charles-ux-animation`)
+- **Claude Code:** `/plugin install design --marketplace LemonFace0309/charles-skills` or `npx skills add LemonFace0309/charles-skills --skill charles-ux-animation` (invoke with `/charles-ux-animation` or `/design:charles-ux-animation`).
+- **OpenAI Codex:** `npx skills add LemonFace0309/charles-skills --skill charles-ux-animation` or copy `skills/design/charles-ux-animation` into `~/.agents/skills/` (invoke with `$charles-ux-animation`).
+
+### Anthropic `frontend-design` (`anthropics/skills`)
+- **Claude Code:** `/plugin marketplace add anthropics/skills` or `npx skills add https://github.com/anthropics/skills --skill frontend-design` (`~/.claude/skills/`).
+- **OpenAI Codex:** `npx skills add https://github.com/anthropics/skills --skill frontend-design` or copy `skills/frontend-design` into `~/.agents/skills/`.
+- **Cursor:** `npx skills add https://github.com/anthropics/skills --skill frontend-design -a cursor`.
+
+### Vercel `web-design-guidelines` & `react-best-practices`
+- **Claude Code / OpenAI Codex:**
   ```bash
-  # Heydamir Unslop (CC BY 4.0)
-  claude plugin install unslop --marketplace heydamir/unslop
-
-  # Charles UX & Animation (MIT)
-  npx skills add LemonFace0309/charles-skills --skill charles-ux-animation
-
-  # Anthropic Frontend Design (Apache-2.0)
-  npx skills add https://github.com/anthropics/skills --skill frontend-design
-
-  # Vercel Web Design Guidelines / React Best Practices
   npx skills add vercel-labs/agent-skills --skill web-design-guidelines
+  npx skills add vercel-labs/agent-skills --skill react-best-practices
   ```
 
-### OpenAI Codex
-- **Global skills:** `~/.agents/skills/<skill-name>/SKILL.md`
-- **Project-local skills:** `.agents/skills/<skill-name>/SKILL.md`
-- **Upstream direct installs:**
+### `pbakaus/impeccable` (24 Steering Commands & `impeccable detect`)
+- **Claude Code / OpenAI Codex (run in target project root):**
   ```bash
-  npx skills add LemonFace0309/charles-skills --skill charles-ux-animation
-  # or in Codex:
-  # $skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop
+  npx impeccable install
   ```
 
-### Cursor
-- **Project / Global Agent Skills (`skills` CLI):**
-  ```bash
-  npx skills add https://github.com/anthropics/skills --skill frontend-design -a cursor
-  ```
-- Or link local `ultimate-ui-frontend` skill folders into `.agents/skills/` (or Cursor rules/skills paths per your workspace config) and reference `AGENTS.md` in project rules.
+### Watermelon UI MCP Server (`https://mcp.watermelon.sh/mcp`)
+- **Claude Code:** `claude mcp add --transport http watermelon https://mcp.watermelon.sh/mcp`
+- **OpenAI Codex:** `codex mcp add watermelon --url https://mcp.watermelon.sh/mcp`
 
-### Google Antigravity / Gemini CLI
-- **Global skills:** `~/.gemini/config/skills/<skill-name>/SKILL.md`
-- **Project-local skills:** `.agent/skills/<skill-name>/SKILL.md` or `.agents/skills/<skill-name>/SKILL.md`
-
-### Using `ultimate-ui-frontend` Without Global Installation
-Any agent inspecting a repository alongside `ultimate-ui-frontend` can read [`../AGENTS.md`](../AGENTS.md) and [`../index/task-router.md`](../index/task-router.md) directly on demand, loading only the specific `SKILL.md` and guides required for the active request.
+### Chrome DevTools MCP (`ChromeDevTools/chrome-devtools-mcp`)
+- **Claude Code:** `claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest` (or `/plugin marketplace add ChromeDevTools/chrome-devtools-mcp` -> `/plugin install chrome-devtools-mcp@chrome-devtools-plugins`).
+- **OpenAI Codex:** `codex mcp add chrome-devtools -- npx chrome-devtools-mcp@latest` (or `codex plugin marketplace add ChromeDevTools/chrome-devtools-mcp` -> `codex plugin add chrome-devtools-mcp@chrome-devtools-plugins`).
+- **Gemini CLI / Antigravity:** `gemini extensions install --auto-update https://github.com/ChromeDevTools/chrome-devtools-mcp`.

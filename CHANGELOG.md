@@ -4,6 +4,12 @@ All notable changes to `ultimate-ui-frontend` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this repository uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-27
+
+### Changed
+
+- Added explicit side-by-side **Claude Code / OpenAI Codex / Cursor / Antigravity** path, invocation, plugin, and MCP command translations across `AGENTS.md`, `README.md`, `references/external-skills.md`, `components/libraries/watermelon-ui.md`, `prompts/README.md`, and `inspiration-and-tools/prototyping-tools.md`.
+
 ## [1.0.1] - 2026-12-27
 
 ### Fixed

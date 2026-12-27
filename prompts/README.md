@@ -3,7 +3,7 @@
 Reusable, structured prompts that guide AI coding agents through `ultimate-ui-frontend`'s progressive-disclosure workflows without loading unrelated modules.
 
 ## Activation Conditions
-Copy or adapt the matching prompt into Claude Code, Codex, Cursor, or Antigravity when starting a frontend build, redesign, discovery session, unslop audit, or animation review.
+Copy or adapt the matching prompt into **Claude Code** (`CLAUDE.md` / `~/.claude/skills/`), **OpenAI Codex** (`AGENTS.md` / `~/.agents/skills/`), **Cursor**, or **Antigravity** when starting a frontend build, redesign, discovery session, unslop audit, or animation review. See [`../AGENTS.md`](../AGENTS.md) for the `Claude` / `Codex` path and plugin translation table.
 
 ## Contents
 

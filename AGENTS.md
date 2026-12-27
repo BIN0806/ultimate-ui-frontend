@@ -1,6 +1,23 @@
 # AI Agent Operating Protocol (`AGENTS.md`)
 
-This repository is a progressive-disclosure UI/UX and frontend knowledge system. **Do not load the entire repository into context.** Retrieve only the modules relevant to the active task.
+This repository is a progressive-disclosure UI/UX and frontend knowledge system designed to work agnostically across **Claude Code, OpenAI Codex, Cursor, Gemini CLI, and Antigravity**. **Do not load the entire repository into context.** Retrieve only the modules relevant to the active task.
+
+## Agent-Agnostic Path & Command Mapping
+
+Adapt local paths, invocation syntax, and plugin/MCP setup commands to whichever agent runtime you are operating in. Whenever an upstream document (such as files inside `upstream/ui-frontend/`) uses Claude-only phrasing (`~/.claude/skills/`, `claude mcp add`, `/skill`), translate automatically using this table:
+
+| Capability | **Claude Code** | **OpenAI Codex** | **Cursor / Antigravity** |
+|---|---|---|---|
+| **Global skills path** | `~/.claude/skills/<name>/` | `~/.agents/skills/<name>/` | Cursor: `~/.agents/skills/` · Antigravity: `~/.gemini/config/skills/` |
+| **Project skills path** | `.claude/skills/<name>/` | `.agents/skills/<name>/` | Cursor: `.agents/skills/` · Antigravity: `.agent/skills/` or `.agents/skills/` |
+| **Project instruction file** | `CLAUDE.md` | `AGENTS.md` | Cursor: `.cursor/rules/` / `AGENTS.md` · Antigravity: `AGENTS.md` |
+| **Invoke registered skill** | `/skill-name` | `$skill-name` | Mention by name or natural-language trigger |
+| **Add MCP server** | `claude mcp add ...` | `codex mcp add ...` | Standard `mcpServers` JSON or CLI config |
+| **Install external skill/plugin** | `claude plugin install ...` or `npx skills add ...` | `$skill-installer install ...`, `codex plugin ...`, or `npx skills add ...` | `npx skills add ... -a cursor` or copy into project `.agent/skills/` |
+
+See [`references/external-skills.md`](references/external-skills.md) for verified `Claude:` / `Codex:` commands for every frontend plugin, skill, and MCP server.
+
+---
 
 ## 12-Step Execution Protocol
 
