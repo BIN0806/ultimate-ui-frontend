@@ -1,0 +1,3 @@
+[submodule "upstream/ui-frontend"]
+	path = upstream/ui-frontend
+	url = https://github.com/BIN0806/ui-frontend.git

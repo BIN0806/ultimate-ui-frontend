@@ -1,0 +1,25 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Build artifacts (if any target previews are tested locally)
+node_modules/
+dist/
+.next/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets & local overrides
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+design-preferences.local.json
